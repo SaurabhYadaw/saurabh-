@@ -158,9 +158,8 @@
                 
                 <div class="work-grid">
                     <div class="work-card large-card short-form reveal">
-                        <div class="work-image-wrapper">
+                        <div class="work-image-wrapper" onclick="playFullscreen(this, event)">
                             <video src="Rathi%20Build%20mart%20AI%20video.MOV" autoplay muted loop playsinline></video>
-                            <button class="audio-toggle" aria-label="Toggle Audio">🔇</button>
                             <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">VIEW PROJECT &rarr;</a></div>
                         </div>
                         <div class="work-info">
@@ -170,9 +169,8 @@
                     </div>
                     
                     <div class="work-card offset-card short-form reveal">
-                        <div class="work-image-wrapper">
+                        <div class="work-image-wrapper" onclick="playFullscreen(this, event)">
                             <video src="Bike%20opening.MOV" autoplay muted loop playsinline></video>
-                            <button class="audio-toggle" aria-label="Toggle Audio">🔇</button>
                             <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">VIEW PROJECT &rarr;</a></div>
                         </div>
                         <div class="work-info">
@@ -182,9 +180,8 @@
                     </div>
 
                     <div class="work-card full-card reveal">
-                        <div class="work-image-wrapper">
-                            <video src="Ice%20bath%20by%20manish.MP4" autoplay muted loop playsinline class="rotated-video"></video>
-                            <button class="audio-toggle" aria-label="Toggle Audio">🔇</button>
+                        <div class="work-image-wrapper" onclick="playFullscreen(this, event)">
+                            <video src="Ice%20bath%20by%20manish.MP4" autoplay muted loop playsinline></video>
                             <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">VIEW PROJECT &rarr;</a></div>
                         </div>
                         <div class="work-info">
@@ -212,7 +209,7 @@
                         <div class="quote-icon">"</div>
                         <p class="testimonial-text">"Saurabh understood exactly what we wanted for our brand campaign. The editing was crisp, fast-paced, and perfectly matched our energy. Our reel engagement skyrocketed!"</p>
                         <div class="testimonial-author">
-                            <h4>Rohan Sharma</h4>
+                            <h4>Manjeet Tandon</h4>
                             <span>Founder, Fitness Brand</span>
                         </div>
                     </div>
@@ -220,7 +217,7 @@
                         <div class="quote-icon">"</div>
                         <p class="testimonial-text">"I've worked with many editors, but Saurabh's sense of storytelling is unmatched. He doesn't just cut clips together; he builds a narrative that keeps the audience hooked."</p>
                         <div class="testimonial-author">
-                            <h4>Anjali Desai</h4>
+                            <h4>Rishabh Jogi</h4>
                             <span>Content Creator</span>
                         </div>
                     </div>
@@ -355,66 +352,86 @@
         </div>
     </footer>
 
+    <!-- Vertical Video Lightbox Modal -->
+    <div id="video-modal" class="video-modal" aria-hidden="true" role="dialog" aria-label="Project Video Player">
+        <button type="button" class="video-modal-close" aria-label="Close video">&times;</button>
+        <div class="video-modal-frame">
+            <video id="modal-video" controls playsinline></video>
+        </div>
+    </div>
+
     <script src="script.js"></script>
     <script>
-        // Inline Audio Toggle Logic
-        document.addEventListener("DOMContentLoaded", () => {
-            document.querySelectorAll('.audio-toggle').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const video = btn.parentElement.querySelector('video');
-                    if (video) {
-                        video.muted = !video.muted;
-                        if (!video.muted) {
-                            video.volume = 1.0;
-                            let playPromise = video.play();
-                            if (playPromise !== undefined) {
-                                playPromise.catch(error => console.log("Audio playback prevented:", error));
-                            }
-                        }
-                        btn.innerHTML = video.muted ? '🔇' : '🔊';
-                    }
-                });
-            });
-        });
+        const videoModal = document.getElementById('video-modal');
+        const modalFrame = videoModal.querySelector('.video-modal-frame');
+        const modalVideo = document.getElementById('modal-video');
+        const modalCloseBtn = videoModal.querySelector('.video-modal-close');
+        let activeCardVideo = null;
 
-        // Premium Fullscreen Playback feature
-        function playFullscreen(btn, event) {
-            event.preventDefault();
-            event.stopPropagation();
-            
-            const video = btn.closest('.work-image-wrapper').querySelector('video');
-            if (video) {
-                video.muted = false; // Always unmute for fullscreen
-                video.currentTime = 0; // Start from beginning
-                video.volume = 1.0;
-                
-                // Request Fullscreen
-                if (video.requestFullscreen) {
-                    video.requestFullscreen();
-                } else if (video.webkitRequestFullscreen) { /* Safari */
-                    video.webkitRequestFullscreen();
-                } else if (video.msRequestFullscreen) { /* IE11 */
-                    video.msRequestFullscreen();
-                }
-                
-                video.play();
-                
-                // Update audio toggle button state
-                const toggle = btn.closest('.work-image-wrapper').querySelector('.audio-toggle');
-                if (toggle) toggle.innerHTML = '🔊';
+        function closeVideoModal() {
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+            modalVideo.pause();
+            modalVideo.removeAttribute('src');
+            modalVideo.load();
+            videoModal.classList.remove('open');
+            videoModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+
+            if (activeCardVideo) {
+                activeCardVideo.muted = true;
+                activeCardVideo.play().catch(() => {});
+                activeCardVideo = null;
             }
         }
 
-        // Mute video if they exit fullscreen
-        document.addEventListener('fullscreenchange', (e) => {
-            if (!document.fullscreenElement) {
-                document.querySelectorAll('.work-image-wrapper video').forEach(v => {
-                    v.muted = true;
-                    const toggle = v.parentElement.querySelector('.audio-toggle');
-                    if (toggle) toggle.innerHTML = '🔇';
-                });
+        // Open project video in a vertical 9:16 modal player (preserving vertical orientation)
+        function playFullscreen(btn, event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const wrapper = btn.closest('.work-image-wrapper');
+            const card = btn.closest('.work-card');
+            const video = wrapper ? wrapper.querySelector('video') : null;
+
+            if (!video) return;
+
+            const src = video.currentSrc || video.getAttribute('src');
+            if (!src) return;
+
+            activeCardVideo = video;
+            video.pause();
+
+            const isVertical = (card && card.classList.contains('short-form'))
+                || !video.videoWidth
+                || video.videoHeight >= video.videoWidth;
+
+            modalFrame.classList.toggle('is-vertical', isVertical);
+            modalVideo.src = src;
+            modalVideo.currentTime = 0;
+            modalVideo.muted = false;
+            modalVideo.volume = 1.0;
+
+            videoModal.classList.add('open');
+            videoModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+
+            modalVideo.play().catch(() => {
+                modalVideo.muted = true;
+                modalVideo.play().catch(() => {});
+            });
+        }
+
+        modalCloseBtn.addEventListener('click', closeVideoModal);
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                closeVideoModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && videoModal.classList.contains('open')) {
+                closeVideoModal();
             }
         });
     </script>

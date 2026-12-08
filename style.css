@@ -483,6 +483,7 @@ PAGE CONTENT (Flows naturally)
     aspect-ratio: 4/3;
     border: 1px solid var(--border-subtle);
     border-radius: 16px;
+    cursor: pointer;
     transition: box-shadow 0.5s ease, border-color 0.5s ease;
 }
 
@@ -521,6 +522,7 @@ PAGE CONTENT (Flows naturally)
 .work-overlay {
     position: absolute;
     inset: 0;
+    z-index: 2;
     background: rgba(3, 7, 13, 0.6);
     display: flex;
     align-items: center;
@@ -543,8 +545,148 @@ PAGE CONTENT (Flows naturally)
 }
 
 .work-overlay a:hover {
+    background-color: var(--text-main);
+    color: var(--bg-dark);
+}
+
+/* FULLSCREEN MODE STYLES */
+.work-image-wrapper:-webkit-full-screen {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+}
+.work-image-wrapper:-ms-fullscreen {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+}
+.work-image-wrapper:fullscreen {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+}
+
+.work-image-wrapper:-webkit-full-screen .work-overlay { display: none !important; }
+.work-image-wrapper:-ms-fullscreen .work-overlay { display: none !important; }
+.work-image-wrapper:fullscreen .work-overlay { display: none !important; }
+
+.work-image-wrapper:-webkit-full-screen video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: none !important;
+}
+.work-image-wrapper:-ms-fullscreen video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: none !important;
+}
+.work-image-wrapper:fullscreen video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: none !important;
+}
+
+.work-card.short-form .work-image-wrapper:-webkit-full-screen video,
+.work-card.short-form .work-image-wrapper:-ms-fullscreen video,
+.work-card.short-form .work-image-wrapper:fullscreen video {
+    width: min(100vw, calc(100vh * 9 / 16));
+    height: min(100vh, calc(100vw * 16 / 9));
+    object-fit: contain;
+}
+
+/* VIDEO LIGHTBOX MODAL */
+.video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.94);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.video-modal.open {
+    display: flex;
+}
+
+.video-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    z-index: 10001;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-subtle);
+    background: rgba(15, 23, 42, 0.85);
     color: var(--text-main);
-    border-color: var(--text-main);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.video-modal-close:hover {
+    background: var(--blue-electric);
+    border-color: var(--blue-electric);
+}
+
+.video-modal-frame {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 92vw;
+    max-height: 90vh;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 112, 243, 0.25);
+}
+
+.video-modal-frame.is-vertical {
+    aspect-ratio: 9 / 16;
+    height: min(90vh, calc(92vw * 16 / 9));
+    width: min(92vw, calc(90vh * 9 / 16));
+}
+
+.video-modal-frame video {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    display: block;
+    background: #000;
+}
+
+.video-modal-frame video:fullscreen,
+.video-modal-frame video:-webkit-full-screen {
+    object-fit: contain;
 }
 
 .audio-toggle {
