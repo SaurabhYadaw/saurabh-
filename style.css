@@ -674,6 +674,12 @@ PAGE CONTENT (Flows naturally)
     width: min(92vw, calc(90vh * 9 / 16));
 }
 
+.video-modal-frame.is-horizontal {
+    aspect-ratio: 16 / 9;
+    width: min(92vw, calc(90vh * 16 / 9));
+    height: min(90vh, calc(92vw * 9 / 16));
+}
+
 .video-modal-frame video {
     width: 100%;
     height: 100%;

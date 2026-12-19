@@ -181,7 +181,7 @@
 
                     <div class="work-card full-card reveal">
                         <div class="work-image-wrapper" onclick="playFullscreen(this, event)">
-                            <video src="Ice%20bath%20by%20manish.MP4" autoplay muted loop playsinline></video>
+                            <video src="Ice%20bath%20by%20manish.MP4?v=2" autoplay muted loop playsinline></video>
                             <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">VIEW PROJECT &rarr;</a></div>
                         </div>
                         <div class="work-info">
@@ -403,11 +403,12 @@
             activeCardVideo = video;
             video.pause();
 
-            const isVertical = (card && card.classList.contains('short-form'))
-                || !video.videoWidth
-                || video.videoHeight >= video.videoWidth;
+            const isVertical = card
+                ? card.classList.contains('short-form')
+                : (!video.videoWidth || video.videoHeight >= video.videoWidth);
 
             modalFrame.classList.toggle('is-vertical', isVertical);
+            modalFrame.classList.toggle('is-horizontal', !isVertical);
             modalVideo.src = src;
             modalVideo.currentTime = 0;
             modalVideo.muted = false;
