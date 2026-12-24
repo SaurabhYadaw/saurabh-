@@ -69,11 +69,13 @@ canvas#scroll-canvas {
     z-index: 1;
 }
 
-/* Cinematic overlay to darken the video and add subtle grain/color grading */
+/* Cinematic overlay to blend portrait cleanly and keep text legible */
 .cinematic-overlay {
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(3,7,13,0.3);
+    inset: 0;
+    background:
+        linear-gradient(180deg, #03070D 0%, rgba(3, 7, 13, 0.75) 11%, rgba(3, 7, 13, 0.0) 28%, rgba(3, 7, 13, 0.08) 74%, #03070D 100%),
+        linear-gradient(90deg, rgba(3, 7, 13, 0.94) 0%, rgba(3, 7, 13, 0.78) 38%, rgba(3, 7, 13, 0.16) 65%, rgba(3, 7, 13, 0.65) 100%);
     z-index: 2;
     pointer-events: none;
 }
@@ -81,11 +83,11 @@ canvas#scroll-canvas {
 /* Content over the video */
 .hero-content-layer {
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    inset: 0;
     z-index: 3;
     display: flex;
     flex-direction: column;
-    padding: var(--container-padding);
+    padding: clamp(20px, 3.5vw, 44px) var(--container-padding);
 }
 
 /* Hero Navigation */
@@ -94,131 +96,186 @@ canvas#scroll-canvas {
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .logo {
     font-family: var(--font-display);
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     font-weight: 700;
     letter-spacing: 2px;
+    line-height: 1;
 }
 
 .nav-links {
     display: flex;
-    gap: 30px;
+    gap: 28px;
+    align-items: center;
 }
 
 .nav-links a {
-    color: var(--text-main);
+    position: relative;
+    color: #CBD5E1;
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 500;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
+    padding-bottom: 4px;
     transition: color 0.3s;
 }
 
-.nav-links a:hover {
-    color: var(--blue-electric);
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-main);
+}
+
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--blue-electric);
+    box-shadow: 0 0 10px var(--blue-electric);
 }
 
 /* Hero Text */
 .hero-text-wrapper {
     margin-top: auto;
-    margin-bottom: 10vh;
-    max-width: 800px;
+    margin-bottom: clamp(40px, 9vh, 96px);
+    max-width: 620px;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(8, 17, 31, 0.72);
+    backdrop-filter: blur(8px);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    letter-spacing: 2.5px;
+    color: #E2E8F0;
+    margin-bottom: 18px;
+}
+
+.eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blue-electric);
+    box-shadow: 0 0 10px var(--blue-electric);
 }
 
 .hero-title {
     font-family: var(--font-display);
-    font-size: clamp(3rem, 7vw, 5.5rem);
-    line-height: 1.1;
-    letter-spacing: 2px;
-    font-weight: 500;
+    font-size: clamp(3.2rem, 6.8vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: 1.5px;
+    font-weight: 600;
     text-transform: uppercase;
-    margin-bottom: 25px;
+    margin-bottom: 18px;
 }
 
 .hero-title .electric-blue {
     font-weight: 700;
-    text-shadow: 0 0 30px rgba(0, 112, 243, 0.4);
+    text-shadow: 0 10px 35px rgba(0, 102, 255, 0.35);
 }
 
 .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 2px;
     font-family: var(--font-display);
-    font-size: clamp(1rem, 2vw, 1.5rem);
-    letter-spacing: 3px;
-    color: var(--text-muted);
-    margin-bottom: 20px;
+    font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+    letter-spacing: 2.5px;
+    color: #CBD5E1;
+    margin-bottom: 16px;
 }
 
 .hero-desc {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: var(--text-muted);
-    margin-bottom: 40px;
-    max-width: 400px;
-    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 460px;
+    line-height: 1.65;
 }
 
 .cta-group {
     display: flex;
-    gap: 30px;
+    gap: 16px;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 .hero-cta {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     color: var(--text-main);
     text-decoration: none;
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: 0.98rem;
+    font-weight: 500;
     letter-spacing: 2px;
-    border-bottom: 2px solid var(--blue-electric);
-    padding-bottom: 5px;
-    transition: all 0.3s;
+    padding: 13px 26px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
 }
 
-.hero-cta:hover {
-    color: var(--blue-electric);
-    padding-right: 10px;
+.hero-cta.primary-cta {
+    background: var(--blue-electric);
+    border: 1px solid var(--blue-electric);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 102, 255, 0.35);
+}
+
+.hero-cta.primary-cta:hover {
+    background: #005ae0;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 102, 255, 0.5);
 }
 
 .hero-cta.outline-cta {
-    border: 1px solid var(--blue-electric);
-    padding: 12px 24px;
-    border-radius: 4px;
-    font-size: 1rem;
-    background: rgba(0, 112, 243, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(8, 17, 31, 0.68);
+    backdrop-filter: blur(8px);
+    color: var(--text-main);
 }
 
 .hero-cta.outline-cta:hover {
-    background: var(--blue-electric);
+    border-color: var(--blue-electric);
+    background: rgba(22, 131, 255, 0.14);
     color: #fff;
-    padding-right: 24px; /* reset hover padding */
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0, 112, 243, 0.3);
+    transform: translateY(-2px);
 }
 
 /* Scroll Indicator */
 .scroll-indicator {
     position: absolute;
-    bottom: var(--container-padding);
+    bottom: clamp(24px, 4vh, 42px);
     right: var(--container-padding);
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 14px;
     font-family: var(--font-display);
-    font-size: 0.9rem;
-    letter-spacing: 2px;
-    color: var(--text-muted);
-    transform: rotate(90deg);
-    transform-origin: right center;
+    font-size: 0.85rem;
+    letter-spacing: 2.5px;
+    color: #CBD5E1;
 }
 
 .scroll-line {
-    width: 60px;
-    height: 1px;
-    background: var(--border-subtle);
+    width: 56px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.22);
     position: relative;
     overflow: hidden;
 }
@@ -1327,16 +1384,52 @@ ANIMATIONS & REVEALS
 /* RESPONSIVE */
 @media (max-width: 900px) {
     /* Typography & Hero */
-    .hero-title { font-size: clamp(3rem, 10vw, 4.5rem); }
-    
-    /* Navigation - Ensure it's accessible */
-    .main-nav { flex-direction: column; gap: 15px; }
+    .cinematic-overlay {
+        background:
+            linear-gradient(180deg, #03070D 0%, rgba(3, 7, 13, 0.55) 9%, rgba(3, 7, 13, 0.0) 18%, rgba(3, 7, 13, 0.0) 28%, rgba(3, 7, 13, 0.85) 39%, #03070D 46%);
+    }
+    .main-nav {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 10px;
+    }
+    .logo { font-size: 1.8rem; }
     .nav-links { 
         display: flex; 
         flex-wrap: wrap; 
-        justify-content: center; 
-        gap: 15px; 
-        font-size: 0.85rem; 
+        justify-content: flex-end; 
+        gap: 8px 14px; 
+        font-size: 0.72rem; 
+    }
+    .hero-text-wrapper {
+        margin-top: auto;
+        margin-bottom: 36px;
+        max-width: 100%;
+    }
+    .hero-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 1.8px;
+        margin-bottom: 12px;
+    }
+    .hero-title {
+        font-size: clamp(2.6rem, 11vw, 3.8rem);
+        margin-bottom: 12px;
+    }
+    .hero-meta {
+        font-size: 0.76rem;
+        letter-spacing: 1.1px;
+        margin-bottom: 12px;
+    }
+    .hero-meta .dot {
+        margin: 0 7px;
+    }
+    .hero-desc {
+        font-size: 0.95rem;
+        margin-bottom: 22px;
+    }
+    .scroll-indicator {
+        display: none;
     }
     
     /* Layouts */
@@ -1421,15 +1514,16 @@ ANIMATIONS & REVEALS
     
     /* Hero Buttons */
     .cta-group {
-        flex-direction: column;
-        gap: 15px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
         width: 100%;
-        max-width: 300px;
-        margin: 0 auto;
     }
     .hero-cta {
         text-align: center;
-        padding: 12px 25px;
+        padding: 12px 14px;
+        font-size: 0.9rem;
+        letter-spacing: 1.5px;
     }
     
     .contact-cta {

@@ -56,26 +56,34 @@ function drawFrame(index) {
     currentRenderedFrame = index;
     const img = images[index];
     
-    // Object-fit cover math
     const canvasRatio = canvas.width / canvas.height;
     const imgRatio = img.width / img.height;
     
     let drawWidth, drawHeight, offsetX, offsetY;
     
-    // Object-fit contain math (so video doesn't get cropped)
-    if (canvasRatio > imgRatio) {
-        drawHeight = canvas.height;
-        drawWidth = canvas.height * imgRatio;
+    if (canvas.width <= 900) {
+        // Mobile: place portrait in upper half above headline text
+        drawHeight = Math.min(canvas.height * 0.58, (canvas.width * 1.15) / imgRatio);
+        drawWidth = drawHeight * imgRatio;
         offsetX = (canvas.width - drawWidth) / 2;
-        offsetY = 0;
+        offsetY = Math.max(70, canvas.height * 0.11);
     } else {
-        drawWidth = canvas.width;
-        drawHeight = canvas.width / imgRatio;
-        offsetX = 0;
-        offsetY = (canvas.height - drawHeight) / 2;
+        // Desktop: keep portrait slightly right of center and below the navbar
+        if (canvasRatio > imgRatio) {
+            drawHeight = canvas.height * 0.92;
+            drawWidth = drawHeight * imgRatio;
+            offsetX = (canvas.width - drawWidth) * 0.85;
+            offsetY = canvas.height - drawHeight;
+        } else {
+            drawWidth = canvas.width * 0.88;
+            drawHeight = drawWidth / imgRatio;
+            offsetX = (canvas.width - drawWidth) * 1.1;
+            offsetY = canvas.height - drawHeight;
+        }
     }
     
-    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = '#03070D';
+    context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
 }
 

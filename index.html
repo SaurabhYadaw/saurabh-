@@ -13,7 +13,7 @@
 <body>
     
     <!-- Hero Scroll scrub container. Height maps to video duration -->
-    <section class="hero-scroll-container">
+    <section id="home" class="hero-scroll-container">
         <div class="hero-sticky">
             <!-- Canvas for scrub video -->
             <canvas id="scroll-canvas"></canvas>
@@ -23,9 +23,9 @@
             
             <div class="hero-content-layer">
                 <nav class="main-nav reveal-onload">
-                    <div class="logo">SY</div>
+                    <div class="logo">SY<span class="electric-blue">.</span></div>
                     <div class="nav-links">
-                        <a href="#home">HOME</a>
+                        <a href="#home" class="active">HOME</a>
                         <a href="#about">ABOUT</a>
                         <a href="#experience">EXPERIENCE</a>
                         <a href="#work">WORK</a>
@@ -35,21 +35,30 @@
                 </nav>
 
                 <div class="hero-text-wrapper reveal-onload-delay">
+                    <div class="hero-eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        SAURABH YADAW &bull; 4+ YEARS EXPERIENCE
+                    </div>
+
                     <h1 class="hero-title">
                         CINEMATIC<br>
                         <span class="electric-blue">VIDEO EDITOR</span>
                     </h1>
                     
                     <div class="hero-meta">
-                        VIDEO EDITOR <span class="dot">&bull;</span> VIDEOGRAPHER <span class="dot">&bull;</span> CONTENT CREATOR
+                        <span>VIDEOGRAPHER</span>
+                        <span class="dot">&bull;</span>
+                        <span>CONTENT CREATOR</span>
+                        <span class="dot">&bull;</span>
+                        <span>AI FILMMAKER</span>
                     </div>
                     
                     <p class="hero-desc">
-                        Turning ideas into powerful visual stories that inspire, engage and create impact.
+                        Turning ideas into powerful visual stories that inspire, engage, and create impact.
                     </p>
 
                     <div class="cta-group">
-                        <a href="#work" class="hero-cta">VIEW MY WORK &rarr;</a>
+                        <a href="#work" class="hero-cta primary-cta">VIEW MY WORK &rarr;</a>
                         <a href="resume.html" target="_blank" class="hero-cta outline-cta">VIEW RESUME</a>
                     </div>
                 </div>
