@@ -393,6 +393,148 @@ PAGE CONTENT (Flows naturally)
     filter: grayscale(30%) contrast(1.2);
 }
 
+/* EXPERIENCE & RESUME SECTION */
+.experience-section {
+    background-color: var(--bg-dark);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+.experience-header .section-title {
+    margin-bottom: 0;
+}
+
+.experience-timeline {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.exp-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 32px;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.exp-item:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue-electric);
+    box-shadow: 0 12px 30px rgba(0, 112, 243, 0.14);
+}
+
+.exp-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.exp-period {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    color: var(--blue-electric);
+}
+
+.exp-org {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.exp-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    color: var(--text-main);
+}
+
+.exp-points {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.resume-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.resume-highlight-card {
+    background: rgba(0, 112, 243, 0.04);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 28px 32px;
+}
+
+.highlight-label {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: var(--blue-electric);
+    margin-bottom: 10px;
+}
+
+.resume-highlight-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.resume-highlight-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.highlight-sub {
+    margin-top: 8px;
+    color: #CBD5E1 !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.5px;
+}
+
+.ai-stack-strip {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ai-stack-label {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    color: var(--blue-electric);
+}
+
+.ai-stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 /* SERVICES SECTION */
 .services-section {
     background-color: var(--bg-secondary);
@@ -1222,6 +1364,11 @@ ANIMATIONS & REVEALS
         gap: 40px; 
     }
     .work-card.offset-card { margin-top: 0; }
+
+    .experience-timeline,
+    .resume-highlights-grid {
+        grid-template-columns: 1fr;
+    }
     
     /* Process Section */
     .process-steps { 

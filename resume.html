@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saurabh Yadaw | Resume — Video Editor &amp; Videographer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #03070D;
+            --bg-panel: #08111F;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --blue-electric: #0070F3;
+            --blue-soft: rgba(0, 112, 243, 0.16);
+            --gold-accent: #D49B38;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 32px 20px 64px;
+        }
+
+        .resume-toolbar {
+            max-width: 1080px;
+            margin: 0 auto 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .toolbar-btn.back {
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .toolbar-btn.back:hover {
+            border-color: var(--blue-electric);
+            color: var(--blue-electric);
+        }
+
+        .toolbar-btn.print {
+            color: #fff;
+            border: 1px solid var(--blue-electric);
+            background: var(--blue-electric);
+        }
+
+        .toolbar-btn.print:hover {
+            background: #005ad1;
+            box-shadow: 0 0 24px rgba(0, 112, 243, 0.45);
+        }
+
+        .resume-sheet {
+            max-width: 1080px;
+            margin: 0 auto;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+        }
+
+        .resume-layout {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+        }
+
+        /* Sidebar */
+        .resume-sidebar {
+            background: #02050A;
+            padding: 36px 28px;
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            border: 1px solid var(--blue-electric);
+            background: var(--blue-soft);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-main);
+        }
+
+        .brand-motto {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 2.5px;
+            color: var(--gold-accent);
+            margin-top: 10px;
+        }
+
+        .side-block h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.05rem;
+            letter-spacing: 2px;
+            color: var(--blue-electric);
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+        }
+
+        .side-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .side-list a {
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .side-list a:hover {
+            color: var(--blue-electric);
+        }
+
+        .skill-bar-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .skill-bar-label {
+            font-size: 0.86rem;
+            color: #E2E8F0;
+        }
+
+        .skill-track {
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--blue-electric), #38BDF8);
+        }
+
+        .side-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .side-pill {
+            font-size: 0.78rem;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.03);
+            color: #E2E8F0;
+        }
+
+        /* Main content */
+        .resume-main {
+            padding: 40px 42px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .resume-header {
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 24px;
+        }
+
+        .resume-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2.6rem, 5vw, 3.8rem);
+            line-height: 0.98;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .resume-name span {
+            color: var(--blue-electric);
+        }
+
+        .resume-role-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 14px;
+            border-radius: 6px;
+            background: rgba(0, 112, 243, 0.14);
+            border: 1px solid rgba(0, 112, 243, 0.4);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            color: var(--text-main);
+        }
+
+        .resume-tagline {
+            margin-top: 12px;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        .main-section h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .main-section h2::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--blue-electric);
+            box-shadow: 0 0 10px var(--blue-electric);
+            flex-shrink: 0;
+        }
+
+        .bullet-list {
+            padding-left: 18px;
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px 18px;
+            padding-left: 18px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .ai-box {
+            margin-top: 16px;
+            padding: 16px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 112, 243, 0.35);
+            background: rgba(0, 112, 243, 0.06);
+        }
+
+        .ai-box-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--blue-electric);
+            margin-bottom: 10px;
+        }
+
+        .ai-pillars {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .ai-pillar {
+            text-align: center;
+            padding: 10px 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .ai-sub {
+            text-align: center;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+        }
+
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .exp-card {
+            padding: 18px 20px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .exp-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .exp-role {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .exp-dates {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--blue-electric);
+            letter-spacing: 0.5px;
+        }
+
+        .exp-company {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #CBD5E1;
+            margin-bottom: 10px;
+        }
+
+        .edu-card {
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .resume-stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.02);
+            text-align: center;
+        }
+
+        .stat-val {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.45rem;
+            color: var(--blue-electric);
+            line-height: 1.1;
+        }
+
+        .stat-lbl {
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 860px) {
+            .resume-layout {
+                grid-template-columns: 1fr;
+            }
+            .resume-sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+            .resume-main {
+                padding: 28px 22px;
+            }
+            .expertise-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .ai-pillars {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .resume-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                color: #111827;
+                padding: 0;
+            }
+            .resume-toolbar {
+                display: none;
+            }
+            .resume-sheet {
+                box-shadow: none;
+                border: none;
+                background: #fff;
+            }
+            .resume-sidebar {
+                background: #0F172A;
+                color: #fff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .resume-main {
+                background: #fff;
+                color: #111827;
+            }
+            .resume-name, .main-section h2, .exp-role, .ai-pillar {
+                color: #111827;
+            }
+            .resume-tagline, .bullet-list, .expertise-grid, .exp-company, .ai-sub, .stat-lbl {
+                color: #374151;
+            }
+            .exp-card, .edu-card, .resume-stats, .ai-box, .ai-pillar {
+                border-color: #CBD5E1;
+                background: #F8FAFC;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-toolbar">
+        <a href="index.html" class="toolbar-btn back">&larr; Back to Portfolio</a>
+        <button type="button" class="toolbar-btn print" onclick="window.print()">Download / Print PDF</button>
+    </div>
+
+    <main class="resume-sheet">
+        <div class="resume-layout">
+            <aside class="resume-sidebar">
+                <div>
+                    <div class="brand-mark">SY</div>
+                    <div class="brand-motto">CREATE &bull; EDIT &bull; INSPIRE</div>
+                </div>
+
+                <div class="side-block">
+                    <h2>Contact</h2>
+                    <ul class="side-list">
+                        <li><a href="mailto:saurabhyadaw002@gmail.com">saurabhyadaw002@gmail.com</a></li>
+                        <li><a href="tel:+916267458029">+91 6267458029</a></li>
+                        <li>LinkedIn (available)</li>
+                        <li>Bhilai Baloda, Janjgir-Champa,<br>Chhattisgarh, India</li>
+                        <li>DOB: 02/04/2004</li>
+                    </ul>
+                </div>
+
+                <div class="side-block">
+                    <h2>Software Skills</h2>
+                    <div class="side-list">
+                        <div class="skill-bar-item"><span class="skill-bar-label">DaVinci Resolve</span><div class="skill-track"><div class="skill-fill" style="width: 92%"></div></div></div>
+                        <div class="skill-bar-item"><span class="skill-bar-label">Adobe Premiere Pro</span><div class="skill-track"><div class="skill-fill" style="width: 96%"></div></div></div>
+                        <div class="skill-bar-item"><span class="skill-bar-label">Adobe After Effects</span><div class="skill-track"><div class="skill-fill" style="width: 88%"></div></div></div>
+                        <div class="skill-bar-item"><span class="skill-bar-label">Adobe Photoshop</span><div class="skill-track"><div class="skill-fill" style="width: 86%"></div></div></div>
+                        <div class="skill-bar-item"><span class="skill-bar-label">Adobe Audition</span><div class="skill-track"><div class="skill-fill" style="width: 82%"></div></div></div>
+                        <div class="skill-bar-item"><span class="skill-bar-label">CapCut</span><div class="skill-track"><div class="skill-fill" style="width: 95%"></div></div></div>
+                        <div class="skill-bar-item"><span class="skill-bar-label">Canva</span><div class="skill-track"><div class="skill-fill" style="width: 85%"></div></div></div>
+                    </div>
+                </div>
+
+                <div class="side-block">
+                    <h2>AI Tools &amp; Skills</h2>
+                    <ul class="side-list">
+                        <li>ChatGPT (Scripting)</li>
+                        <li>Google Gemini (Ideation)</li>
+                        <li>Claude (Writing)</li>
+                        <li>Muse AI</li>
+                        <li>HeyGen AI (Avatar Videos)</li>
+                        <li>Higgsfield (AI Video)</li>
+                        <li>ElevenLabs (Voiceovers)</li>
+                        <li>Google Flow (AI Video)</li>
+                    </ul>
+                </div>
+
+                <div class="side-block">
+                    <h2>Personal Skills</h2>
+                    <div class="side-pills">
+                        <span class="side-pill">Creativity &amp; Storytelling</span>
+                        <span class="side-pill">Attention to Detail</span>
+                        <span class="side-pill">Time Management</span>
+                        <span class="side-pill">Problem Solving</span>
+                        <span class="side-pill">Adaptability</span>
+                        <span class="side-pill">Team Collaboration</span>
+                        <span class="side-pill">Client Communication</span>
+                    </div>
+                </div>
+
+                <div class="side-block">
+                    <h2>Languages</h2>
+                    <ul class="side-list">
+                        <li>Hindi (Native)</li>
+                        <li>English (Professional)</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="resume-main">
+                <header class="resume-header">
+                    <h1 class="resume-name">SAURABH <span>YADAW</span></h1>
+                    <div class="resume-role-badge">VIDEO EDITOR | VIDEOGRAPHER | CONTENT CREATOR</div>
+                    <p class="resume-tagline">Turning ideas into powerful visual stories that inspire, engage and create impact.</p>
+                </header>
+
+                <div class="main-section">
+                    <h2>Professional Summary</h2>
+                    <ul class="bullet-list">
+                        <li>Video editor and videographer with <strong>4+ years of experience</strong> creating corporate, commercial, event and social media content.</li>
+                        <li>Skilled in end-to-end production: on-location shooting, editing, color grading, motion graphics and sound design.</li>
+                        <li>Creates engaging, brand-aligned stories for promotional and digital campaigns.</li>
+                    </ul>
+                </div>
+
+                <div class="main-section">
+                    <h2>Areas of Expertise</h2>
+                    <ul class="expertise-grid">
+                        <li>Video Editing</li>
+                        <li>Motion Graphics</li>
+                        <li>Social Media Reels</li>
+                        <li>Cinematography</li>
+                        <li>Sound Design</li>
+                        <li>Product &amp; Brand Ads</li>
+                        <li>Color Grading</li>
+                        <li>Corporate &amp; Industrial Videos</li>
+                        <li>Event Highlights</li>
+                        <li>Video Storytelling</li>
+                        <li>Podcasts &amp; Interviews</li>
+                        <li>Fashion &amp; Fitness Videos</li>
+                    </ul>
+
+                    <div class="ai-box">
+                        <div class="ai-box-title">AI-Assisted Video Production</div>
+                        <div class="ai-pillars">
+                            <div class="ai-pillar">PRODUCT ADS</div>
+                            <div class="ai-pillar">INDUSTRIAL ADS</div>
+                            <div class="ai-pillar">BUSINESS ADS</div>
+                            <div class="ai-pillar">SOCIAL CONTENT</div>
+                        </div>
+                        <div class="ai-sub">AI script-to-video &nbsp;|&nbsp; AI avatars &amp; voiceovers &nbsp;|&nbsp; AI visual generation</div>
+                    </div>
+                </div>
+
+                <div class="main-section">
+                    <h2>Professional Experience</h2>
+                    <div class="exp-list">
+                        <article class="exp-card">
+                            <div class="exp-top">
+                                <h3 class="exp-role">Senior Video Editor</h3>
+                                <span class="exp-dates">Aug 2026 &ndash; Dec 2026 (4 months)</span>
+                            </div>
+                            <div class="exp-company">Rathi Buildmart</div>
+                            <ul class="bullet-list">
+                                <li>Shot and edited podcasts, interviews, sponsored videos and client testimonials.</li>
+                                <li>Produced social media content, event highlights and promotional edits.</li>
+                                <li>Created motion graphics and editing treatments for brand-led content.</li>
+                            </ul>
+                        </article>
+
+                        <article class="exp-card">
+                            <div class="exp-top">
+                                <h3 class="exp-role">Video Editor &amp; Videographer</h3>
+                                <span class="exp-dates">18 Aug 2025 &ndash; 18 Aug 2026</span>
+                            </div>
+                            <div class="exp-company">Adani Group of Cement</div>
+                            <ul class="bullet-list">
+                                <li>Shot and edited corporate videos, ensuring professional visual presentation.</li>
+                                <li>Managed post-production, including footage selection, color and audio refinement.</li>
+                                <li>Delivered polished corporate video edits with consistent visual quality.</li>
+                            </ul>
+                        </article>
+
+                        <article class="exp-card">
+                            <div class="exp-top">
+                                <h3 class="exp-role">Video Editor &amp; Videographer</h3>
+                                <span class="exp-dates">Sep 2022 &ndash; Aug 2024</span>
+                            </div>
+                            <div class="exp-company">NUFI and Unique Fashion | Bilaspur, Chhattisgarh</div>
+                            <ul class="bullet-list">
+                                <li>Independently managed on-location shoots, editing and final video delivery.</li>
+                                <li>Created event highlights, podcasts, testimonials, gym, fitness and clothing videos.</li>
+                                <li>Handled camera and lighting, color correction, audio sync and visual enhancements.</li>
+                            </ul>
+                        </article>
+
+                        <article class="exp-card">
+                            <div class="exp-top">
+                                <h3 class="exp-role">Video Editor &amp; Content Creator</h3>
+                                <span class="exp-dates">Aug 2022</span>
+                            </div>
+                            <div class="exp-company">Freelance / Remote</div>
+                            <ul class="bullet-list">
+                                <li>Edited engaging short- and long-form videos for social media and digital platforms.</li>
+                                <li>Developed creative concepts and promotional edits based on client and brand requirements.</li>
+                                <li>Collaborated with clients and managed multiple projects and deadlines.</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="main-section">
+                    <h2>Education</h2>
+                    <div class="edu-card">
+                        <div class="exp-top">
+                            <h3 class="exp-role">BCA &mdash; Guru Ghasidas University, Bilaspur, Chhattisgarh</h3>
+                            <span class="exp-dates">Oct 2022 &ndash; Jan 2025</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">AI Course Completed &mdash; The Growth Plus</p>
+                    </div>
+                </div>
+
+                <div class="resume-stats">
+                    <div>
+                        <div class="stat-val">4+</div>
+                        <div class="stat-lbl">Years Experience</div>
+                    </div>
+                    <div>
+                        <div class="stat-val">100+</div>
+                        <div class="stat-lbl">Projects Completed</div>
+                    </div>
+                    <div>
+                        <div class="stat-val">CLIENT</div>
+                        <div class="stat-lbl">Focused</div>
+                    </div>
+                    <div>
+                        <div class="stat-val">ON-TIME</div>
+                        <div class="stat-lbl">Delivery</div>
+                    </div>
+                    <div>
+                        <div class="stat-val">VISUAL</div>
+                        <div class="stat-lbl">Storytelling</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
