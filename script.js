@@ -82,24 +82,29 @@ function drawFrame(index) {
         }
     }
     
-    context.fillStyle = '#03070D';
+    context.fillStyle = '#05070B';
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
 }
 
-// Parallax Scroll Scrubbing (No sticky container needed)
+// Parallax Scroll Scrubbing + Top Timeline Progress Bar
 function updateScrollProgress() {
     const scrolled = window.scrollY;
     const windowHeight = window.innerHeight;
     
-    // As the hero section scrolls up out of view (scrollY goes from 0 to windowHeight)
     let progress = scrolled / windowHeight;
     if (progress > 1) progress = 1;
     if (progress < 0) progress = 0;
     
-    // Show only a small portion of the video (e.g., 90 frames out of 240) smoothly
     const maxFramesToShow = 90; 
     targetFrame = progress * maxFramesToShow;
+
+    const progressBar = document.getElementById('scroll-progress');
+    if (progressBar) {
+        const docHeight = document.documentElement.scrollHeight - windowHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrolled / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+    }
 }
 
 window.addEventListener('scroll', updateScrollProgress);
@@ -143,6 +148,77 @@ document.addEventListener("DOMContentLoaded", () => {
     reveals.forEach(reveal => {
         revealOnScroll.observe(reveal);
     });
+
+    // Smooth Count-Up Animation for Metrics (e.g. 0 -> 4+, 0 -> 100+)
+    function animateCounter(el) {
+        const target = parseInt(el.dataset.count, 10);
+        if (isNaN(target) || el.dataset.animated === 'true') return;
+        el.dataset.animated = 'true';
+
+        const suffix = el.dataset.suffix || '';
+        const duration = target <= 10 ? 950 : 1400;
+        const startTime = performance.now();
+
+        function tick(now) {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / duration);
+            // Ease-out cubic for natural deceleration
+            const eased = 1 - Math.pow(1 - t, 3);
+            const val = Math.round(eased * target);
+            el.textContent = val + suffix;
+            if (t < 1) {
+                requestAnimationFrame(tick);
+            } else {
+                el.textContent = target + suffix;
+            }
+        }
+        requestAnimationFrame(tick);
+    }
+
+    const counters = document.querySelectorAll('[data-count]');
+    if (counters.length) {
+        const triggerVisibleCounters = () => {
+            counters.forEach(el => {
+                if (el.dataset.animated === 'true') return;
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+                    animateCounter(el);
+                }
+            });
+        };
+
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        counters.forEach(c => counterObserver.observe(c));
+        window.addEventListener('scroll', triggerVisibleCounters, { passive: true });
+        triggerVisibleCounters();
+    }
+
+    // Active Navigation Highlight on Scroll
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const sections = Array.from(navLinks)
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+    if (sections.length) {
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = '#' + entry.target.id;
+                    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+                }
+            });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        sections.forEach(sec => navObserver.observe(sec));
+    }
 
     // Audio Toggle Logic
     document.querySelectorAll('.audio-toggle').forEach(btn => {

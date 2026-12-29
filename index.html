@@ -8,9 +8,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261230">
 </head>
 <body>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
     
     <!-- Hero Scroll scrub container. Height maps to video duration -->
     <section id="home" class="hero-scroll-container">
@@ -35,9 +36,8 @@
                 </nav>
 
                 <div class="hero-text-wrapper reveal-onload-delay">
-                    <div class="hero-eyebrow">
-                        <span class="eyebrow-dot"></span>
-                        SAURABH YADAW &bull; 4+ YEARS EXPERIENCE
+                    <div class="hero-kicker">
+                        SAURABH YADAW <span class="kicker-sep">/</span> VIDEO EDITOR &amp; AI CREATOR
                     </div>
 
                     <h1 class="hero-title">
@@ -99,19 +99,19 @@
                         
                         <div class="stats-grid reveal delay-3">
                             <div class="stat-item">
-                                <span class="stat-number">4+</span>
+                                <span class="stat-number" data-count="4" data-suffix="+">0+</span>
                                 <span class="stat-label">YEARS EXPERIENCE</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-number">100+</span>
+                                <span class="stat-number" data-count="100" data-suffix="+">0+</span>
                                 <span class="stat-label">PROJECTS COMPLETED</span>
                             </div>
                             <div class="stat-item">
                                 <span class="stat-number">AI+</span>
-                                <span class="stat-label">AI-ASSISTED PRODUCTION</span>
+                                <span class="stat-label">AI VIDEO PRODUCTION</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-number">360&deg;</span>
+                                <span class="stat-number" data-count="360" data-suffix="&deg;">0&deg;</span>
                                 <span class="stat-label">END-TO-END WORKFLOW</span>
                             </div>
                         </div>
@@ -126,7 +126,7 @@
         <section id="experience" class="experience-section">
             <div class="section-container">
                 <div class="experience-header">
-                    <h2 class="section-title reveal">4+ YEARS<br><span class="electric-blue">EXPERIENCE</span></h2>
+                    <h2 class="section-title reveal"><span class="count-inline" data-count="4" data-suffix="+">0+</span> YEARS<br><span class="electric-blue">EXPERIENCE</span></h2>
                     <a href="Saurabh_Yadaw_Resume.pdf" target="_blank" rel="noopener" class="hero-cta outline-cta reveal">OPEN FULL RESUME &rarr;</a>
                 </div>
 
@@ -205,94 +205,69 @@
         <section id="services" class="services-section">
             <div class="section-container">
                 <div class="section-head reveal">
-                    <div class="work-kicker">CREATIVE CAPABILITIES &bull; 06 SERVICES</div>
                     <h2 class="section-title">WHAT I <span class="electric-blue">CREATE</span></h2>
-                    <p class="work-subtitle">End-to-end production and post-production tailored for brands, creators, and high-converting campaigns.</p>
+                    <p class="work-subtitle">Production and post-production built for brands, creators, and ad campaigns.</p>
                 </div>
 
                 <div class="services-grid">
                     <article class="service-card reveal">
                         <div class="service-card-top">
                             <span class="service-num">01</span>
-                            <span class="service-badge">RETENTION</span>
+                            <span class="service-badge">EDITING</span>
                         </div>
                         <h3 class="service-name">VIDEO EDITING</h3>
-                        <p class="service-desc">Precision-paced reels, YouTube cuts, podcasts, and corporate stories engineered to hold attention from second one.</p>
-                        <div class="service-tags">
-                            <span>Reels &amp; Shorts</span>
-                            <span>Pacing</span>
-                            <span>Motion Captions</span>
-                        </div>
+                        <p class="service-desc">Reels, YouTube videos, podcasts, and corporate edits cut for clean rhythm and story flow.</p>
+                        <div class="service-tags">Reels &bull; YouTube &bull; Podcasts</div>
                     </article>
 
                     <article class="service-card reveal delay-1">
                         <div class="service-card-top">
                             <span class="service-num">02</span>
-                            <span class="service-badge">ON-LOCATION</span>
+                            <span class="service-badge">SHOOTING</span>
                         </div>
                         <h3 class="service-name">CINEMATOGRAPHY</h3>
-                        <p class="service-desc">Clean framing, gimbal movement, lighting setups, and multi-angle event or studio shoots with crisp visual clarity.</p>
-                        <div class="service-tags">
-                            <span>Camera &amp; Lighting</span>
-                            <span>Brand Shoots</span>
-                            <span>Events</span>
-                        </div>
+                        <p class="service-desc">On-location camera operation, gimbal shots, and lighting setups for brand and event shoots.</p>
+                        <div class="service-tags">Camera &bull; Lighting &bull; Events</div>
                     </article>
 
                     <article class="service-card reveal delay-2">
                         <div class="service-card-top">
                             <span class="service-num">03</span>
-                            <span class="service-badge">NEXT-GEN</span>
+                            <span class="service-badge">AI VIDEO</span>
                         </div>
                         <h3 class="service-name">AI VIDEO CREATION</h3>
-                        <p class="service-desc">AI-powered product ads, presenter avatars, and synthetic visual scenes combining Higgsfield, HeyGen, and ElevenLabs.</p>
-                        <div class="service-tags">
-                            <span>Higgsfield</span>
-                            <span>HeyGen</span>
-                            <span>ElevenLabs</span>
-                        </div>
+                        <p class="service-desc">AI product ads, presenter videos, and visual scenes built with Higgsfield, HeyGen, and ElevenLabs.</p>
+                        <div class="service-tags">Higgsfield &bull; HeyGen &bull; ElevenLabs</div>
                     </article>
 
                     <article class="service-card reveal">
                         <div class="service-card-top">
                             <span class="service-num">04</span>
-                            <span class="service-badge">LOOK DEV</span>
+                            <span class="service-badge">COLOR</span>
                         </div>
                         <h3 class="service-name">COLOR GRADING</h3>
-                        <p class="service-desc">Balanced skin tones, filmic contrast, and consistent brand color pipelines in DaVinci Resolve.</p>
-                        <div class="service-tags">
-                            <span>DaVinci Resolve</span>
-                            <span>Color Match</span>
-                            <span>LUTs</span>
-                        </div>
+                        <p class="service-desc">Natural skin tones, clean contrast, and consistent brand color grading in DaVinci Resolve.</p>
+                        <div class="service-tags">DaVinci Resolve &bull; Color Match</div>
                     </article>
 
                     <article class="service-card reveal delay-1">
                         <div class="service-card-top">
                             <span class="service-num">05</span>
-                            <span class="service-badge">PERFORMANCE</span>
+                            <span class="service-badge">ADS</span>
                         </div>
                         <h3 class="service-name">HIGH-CONVERTING META ADS</h3>
-                        <p class="service-desc">Scroll-stopping 3-second hooks, direct-response ad variations, and fast-turnaround creatives built for ROAS.</p>
-                        <div class="service-tags">
-                            <span>Hook Variations</span>
-                            <span>Product Ads</span>
-                            <span>Direct Response</span>
-                        </div>
+                        <p class="service-desc">Strong opening hooks, product showcases, and ad cutdowns tailored for social campaigns.</p>
+                        <div class="service-tags">Product Ads &bull; Hook Cuts &bull; Meta</div>
                     </article>
 
                     <article class="service-card reveal delay-2">
                         <div class="service-card-top">
                             <span class="service-num">06</span>
-                            <span class="service-badge">NARRATIVE</span>
+                            <span class="service-badge">SOUND &amp; STORY</span>
                         </div>
                         <h3 class="service-name">VISUAL STORYTELLING</h3>
-                        <p class="service-desc">Story-first editing, layered sound design, and emotional rhythm that turns raw footage into memorable brand films.</p>
-                        <div class="service-tags">
-                            <span>Story Arc</span>
-                            <span>Sound Design</span>
-                            <span>Brand Films</span>
-                        </div>
+                        <p class="service-desc">Cohesive narratives, SFX layering, and clean audio mixing that make brand stories memorable.</p>
+                        <div class="service-tags">Story Cut &bull; Sound Design &bull; Brand Films</div>
                     </article>
                 </div>
             </div>
@@ -303,32 +278,49 @@
             <div class="section-container">
                 <div class="work-header reveal">
                     <div>
-                        <div class="work-kicker">PORTFOLIO SHOWCASE &bull; 09 PROJECTS</div>
                         <h2 class="section-title">SELECTED <span class="electric-blue">WORK</span></h2>
-                        <p class="work-subtitle">Short-form reels, AI-assisted commercials, brand films, and long-form event edits crafted for high retention.</p>
+                        <p class="work-subtitle">Commercials, brand reels, AI films, and event edits.</p>
                     </div>
                     <div class="work-filters" role="tablist" aria-label="Filter projects">
-                        <button type="button" class="work-filter-btn active" data-filter="all">ALL WORK (9)</button>
-                        <button type="button" class="work-filter-btn" data-filter="vertical">VERTICAL REELS (8)</button>
+                        <button type="button" class="work-filter-btn active" data-filter="all">ALL (9)</button>
+                        <button type="button" class="work-filter-btn" data-filter="vertical">VERTICAL (8)</button>
                         <button type="button" class="work-filter-btn" data-filter="horizontal">LONG-FORM (1)</button>
-                        <button type="button" class="work-filter-btn" data-filter="ai">AI &amp; COMMERCIAL</button>
+                        <button type="button" class="work-filter-btn" data-filter="ai">AI &amp; ADS</button>
                     </div>
                 </div>
                 
                 <div class="work-grid">
+                    <div class="work-card full-card reveal" data-category="horizontal">
+                        <div class="work-image-wrapper" onclick="playFullscreen(this, event)">
+                            <video src="Ice%20bath%20challenge%20horizontal%20.MP4" autoplay muted loop playsinline preload="metadata"></video>
+                            <span class="work-play-pill" aria-hidden="true">&#9654;</span>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH FILM &rarr;</a></div>
+                        </div>
+                        <div class="work-info full-card-info">
+                            <div class="work-info-top">
+                                <span class="work-index">01 &bull; FEATURED FILM</span>
+                                <span class="work-tag">16:9 WIDESCREEN</span>
+                            </div>
+                            <h3 class="work-title">ICE BATH CHALLENGE</h3>
+                            <p class="work-desc">Full-frame 16:9 event film with multi-moment editing, clean color grading, and balanced crowd audio.</p>
+                            <div class="work-meta-line">On-Location Edit &bull; Color Grade &bull; Sound Mix</div>
+                            <button type="button" class="work-watch-btn" onclick="playFullscreen(this, event)">WATCH FULL FILM &rarr;</button>
+                        </div>
+                    </div>
+
                     <div class="work-card large-card short-form reveal" data-category="vertical ai" onclick="playFullscreen(this, event)">
                         <div class="work-image-wrapper">
                             <video src="Rathi%20Build%20mart%20AI%20video%20verticle.MOV" autoplay muted loop playsinline preload="metadata"></video>
                             <span class="work-play-pill" aria-hidden="true">&#9654;</span>
-                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH REEL &rarr;</a></div>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH &rarr;</a></div>
                         </div>
                         <div class="work-info">
                             <div class="work-info-top">
-                                <span class="work-index">01</span>
+                                <span class="work-index">02</span>
                                 <span class="work-tag">AI COMMERCIAL</span>
                             </div>
                             <h3 class="work-title">RATHI BUILD MART</h3>
-                            <p class="work-category">Commercial Edit &bull; Motion &amp; AI Visuals</p>
+                            <p class="work-category">Commercial Edit &amp; AI Visuals</p>
                         </div>
                     </div>
                     
@@ -336,15 +328,15 @@
                         <div class="work-image-wrapper">
                             <video src="Bike%20opening%20verticle.MOV" autoplay muted loop playsinline preload="metadata"></video>
                             <span class="work-play-pill" aria-hidden="true">&#9654;</span>
-                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH REEL &rarr;</a></div>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH &rarr;</a></div>
                         </div>
                         <div class="work-info">
                             <div class="work-info-top">
-                                <span class="work-index">02</span>
+                                <span class="work-index">03</span>
                                 <span class="work-tag">BRAND FILM</span>
                             </div>
                             <h3 class="work-title">BIKE OPENING SEQUENCE</h3>
-                            <p class="work-category">Speed Ramp &bull; Sound Design &amp; Grade</p>
+                            <p class="work-category">Speed Ramp &amp; Sound Design</p>
                         </div>
                     </div>
 
@@ -352,15 +344,15 @@
                         <div class="work-image-wrapper">
                             <video src="Jio%20Haptik%20Intreck%20.mp4" autoplay muted loop playsinline preload="metadata"></video>
                             <span class="work-play-pill" aria-hidden="true">&#9654;</span>
-                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH REEL &rarr;</a></div>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH &rarr;</a></div>
                         </div>
                         <div class="work-info">
                             <div class="work-info-top">
-                                <span class="work-index">03</span>
-                                <span class="work-tag">AI PRODUCT FILM</span>
+                                <span class="work-index">04</span>
+                                <span class="work-tag">AI PRODUCT VIDEO</span>
                             </div>
                             <h3 class="work-title">JIO HAPTIK INTERAKT</h3>
-                            <p class="work-category">Dynamic Captions &bull; Product Storytelling</p>
+                            <p class="work-category">Product Edit &amp; Subtitles</p>
                         </div>
                     </div>
 
@@ -368,15 +360,15 @@
                         <div class="work-image-wrapper">
                             <video src="Whatsapp%20MCP%20Video.mp4" autoplay muted loop playsinline preload="metadata"></video>
                             <span class="work-play-pill" aria-hidden="true">&#9654;</span>
-                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH REEL &rarr;</a></div>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH &rarr;</a></div>
                         </div>
                         <div class="work-info">
                             <div class="work-info-top">
-                                <span class="work-index">04</span>
-                                <span class="work-tag">TECH EXPLAINER</span>
+                                <span class="work-index">05</span>
+                                <span class="work-tag">TECH VIDEO</span>
                             </div>
                             <h3 class="work-title">WHATSAPP MCP</h3>
-                            <p class="work-category">Motion Graphics &bull; Retention Pacing</p>
+                            <p class="work-category">Motion Graphics &amp; Cut</p>
                         </div>
                     </div>
 
@@ -384,15 +376,15 @@
                         <div class="work-image-wrapper">
                             <video src="purani%20chabi.mp4" autoplay muted loop playsinline preload="metadata"></video>
                             <span class="work-play-pill" aria-hidden="true">&#9654;</span>
-                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH REEL &rarr;</a></div>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH &rarr;</a></div>
                         </div>
                         <div class="work-info">
                             <div class="work-info-top">
-                                <span class="work-index">05</span>
-                                <span class="work-tag">3D STORYTELLING</span>
+                                <span class="work-index">06</span>
+                                <span class="work-tag">3D SHORT FILM</span>
                             </div>
                             <h3 class="work-title">MAA KI CHAABI</h3>
-                            <p class="work-category">3D Narrative Cut &bull; Subtitles &amp; Sound Mix</p>
+                            <p class="work-category">3D Animation Cut &amp; Audio</p>
                         </div>
                     </div>
 
@@ -400,15 +392,15 @@
                         <div class="work-image-wrapper">
                             <video src="bhagwan_ganesh_asli_sar_short_v3.MP4" autoplay muted loop playsinline preload="metadata"></video>
                             <span class="work-play-pill" aria-hidden="true">&#9654;</span>
-                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH REEL &rarr;</a></div>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH &rarr;</a></div>
                         </div>
                         <div class="work-info">
                             <div class="work-info-top">
-                                <span class="work-index">06</span>
-                                <span class="work-tag">STORYTELLING SHORT</span>
+                                <span class="work-index">07</span>
+                                <span class="work-tag">ANIMATED STORY</span>
                             </div>
                             <h3 class="work-title">BHAGWAN GANESH</h3>
-                            <p class="work-category">Visual Storytelling &bull; Sound Design</p>
+                            <p class="work-category">Story Edit &amp; Sound Mix</p>
                         </div>
                     </div>
 
@@ -416,15 +408,15 @@
                         <div class="work-image-wrapper">
                             <video src="gurukul.mp4" autoplay muted loop playsinline preload="metadata"></video>
                             <span class="work-play-pill" aria-hidden="true">&#9654;</span>
-                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH REEL &rarr;</a></div>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH &rarr;</a></div>
                         </div>
                         <div class="work-info">
                             <div class="work-info-top">
-                                <span class="work-index">07</span>
-                                <span class="work-tag">CAMPUS REEL</span>
+                                <span class="work-index">08</span>
+                                <span class="work-tag">SCHOOL PROMO</span>
                             </div>
-                            <h3 class="work-title">GURUKUL CAMPUS REEL</h3>
-                            <p class="work-category">Interview Edit &bull; Captions &amp; Grade</p>
+                            <h3 class="work-title">GURUKUL &mdash; PART 1</h3>
+                            <p class="work-category">On-Location Shoot &amp; Edit</p>
                         </div>
                     </div>
 
@@ -432,37 +424,15 @@
                         <div class="work-image-wrapper">
                             <video src="gurukul%20video%202.mp4" autoplay muted loop playsinline preload="metadata"></video>
                             <span class="work-play-pill" aria-hidden="true">&#9654;</span>
-                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH REEL &rarr;</a></div>
+                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH &rarr;</a></div>
                         </div>
                         <div class="work-info">
                             <div class="work-info-top">
-                                <span class="work-index">08</span>
-                                <span class="work-tag">STUDENT STORY</span>
+                                <span class="work-index">09</span>
+                                <span class="work-tag">SCHOOL PROMO</span>
                             </div>
-                            <h3 class="work-title">GURUKUL SHOWCASE II</h3>
-                            <p class="work-category">Student Feature &bull; Clean Pacing</p>
-                        </div>
-                    </div>
-
-                    <div class="work-card full-card reveal" data-category="horizontal">
-                        <div class="work-image-wrapper" onclick="playFullscreen(this, event)">
-                            <video src="Ice%20bath%20challenge%20horizontal%20.MP4" autoplay muted loop playsinline preload="metadata"></video>
-                            <span class="work-play-pill" aria-hidden="true">&#9654;</span>
-                            <div class="work-overlay"><a href="#" onclick="playFullscreen(this, event)">WATCH FULL FILM &rarr;</a></div>
-                        </div>
-                        <div class="work-info full-card-info">
-                            <div class="work-info-top">
-                                <span class="work-index">09 &bull; FEATURED LONG-FORM</span>
-                                <span class="work-tag">CREATOR EVENT</span>
-                            </div>
-                            <h3 class="work-title">ICE BATH CHALLENGE</h3>
-                            <p class="work-desc">Full-frame 16:9 event coverage edit featuring multi-moment pacing, color grading, and crisp crowd audio balancing.</p>
-                            <div class="work-meta-pills">
-                                <span>On-Location Edit</span>
-                                <span>Color Grade</span>
-                                <span>16:9 Widescreen</span>
-                            </div>
-                            <button type="button" class="work-watch-btn" onclick="playFullscreen(this, event)">WATCH FULL FILM &rarr;</button>
+                            <h3 class="work-title">GURUKUL &mdash; PART 2</h3>
+                            <p class="work-category">On-Location Shoot &amp; Edit</p>
                         </div>
                     </div>
                 </div>
@@ -480,52 +450,33 @@
         <section id="testimonials" class="testimonials-section">
             <div class="section-container">
                 <div class="section-head reveal">
-                    <div class="work-kicker">TRUSTED BY BRANDS &amp; CREATORS</div>
                     <h2 class="section-title">CLIENT <span class="electric-blue">FEEDBACK</span></h2>
                 </div>
                 <div class="testimonial-grid">
                     <article class="testimonial-card reveal">
-                        <div class="testimonial-top">
-                            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                            <span class="testimonial-outcome">REEL ENGAGEMENT BOOST</span>
-                        </div>
+                        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                         <p class="testimonial-text">"Saurabh understood exactly what we wanted for our brand campaign. The editing was crisp, fast-paced, and perfectly matched our energy. Our reel engagement skyrocketed!"</p>
                         <div class="testimonial-author">
-                            <div class="author-avatar">MT</div>
-                            <div>
-                                <h4>Manjeet Tandon</h4>
-                                <span>Founder, Fitness Brand</span>
-                            </div>
+                            <h4>Manjeet Tandon</h4>
+                            <span>Founder, Fitness Brand</span>
                         </div>
                     </article>
 
                     <article class="testimonial-card reveal delay-1">
-                        <div class="testimonial-top">
-                            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                            <span class="testimonial-outcome">HIGH RETENTION EDITS</span>
-                        </div>
+                        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                         <p class="testimonial-text">"I've worked with many editors, but Saurabh's sense of storytelling is unmatched. He doesn't just cut clips together; he builds a narrative that keeps the audience hooked."</p>
                         <div class="testimonial-author">
-                            <div class="author-avatar">RJ</div>
-                            <div>
-                                <h4>Rishabh Jogi</h4>
-                                <span>Content Creator</span>
-                            </div>
+                            <h4>Rishabh Jogi</h4>
+                            <span>Content Creator</span>
                         </div>
                     </article>
 
                     <article class="testimonial-card reveal delay-2">
-                        <div class="testimonial-top">
-                            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                            <span class="testimonial-outcome">AI COMMERCIAL DELIVERY</span>
-                        </div>
+                        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
                         <p class="testimonial-text">"The AI elements he integrated into our commercial gave it a massive premium feel. He delivers studio-grade creative quality right on time. Highly recommended!"</p>
                         <div class="testimonial-author">
-                            <div class="author-avatar">VS</div>
-                            <div>
-                                <h4>Vikram Singh</h4>
-                                <span>Marketing Director</span>
-                            </div>
+                            <h4>Vikram Singh</h4>
+                            <span>Marketing Director</span>
                         </div>
                     </article>
                 </div>
@@ -536,36 +487,35 @@
         <section class="process-section">
             <div class="section-container">
                 <div class="section-head reveal">
-                    <div class="work-kicker">END-TO-END WORKFLOW &bull; 5 STAGES</div>
                     <h2 class="section-title">FROM IDEA TO <span class="electric-blue">FINAL FRAME</span></h2>
-                    <p class="work-subtitle">A structured production pipeline that takes raw footage or a one-line brief to a ready-to-publish master cut.</p>
+                    <p class="work-subtitle">How raw footage turns into a finished edit ready to publish.</p>
                 </div>
                 
                 <div class="workflow-grid">
                     <article class="workflow-card reveal">
                         <div class="workflow-num">01</div>
-                        <h3 class="workflow-title">BRIEF &amp; CONCEPT</h3>
-                        <p class="workflow-desc">Align on target audience, campaign goal, hook angle, and visual references before shooting or cutting.</p>
+                        <h3 class="workflow-title">CONCEPT</h3>
+                        <p class="workflow-desc">Lock the brief, hook angle, target format, and visual references before cutting.</p>
                     </article>
                     <article class="workflow-card reveal delay-1">
                         <div class="workflow-num">02</div>
-                        <h3 class="workflow-title">STORY &amp; SCRIPT</h3>
-                        <p class="workflow-desc">Shape the narrative arc, select the strongest takes, and map pacing beats for high watch-time.</p>
+                        <h3 class="workflow-title">ROUGH CUT</h3>
+                        <p class="workflow-desc">Pull the strongest takes, build the story arc, and tighten the rhythm.</p>
                     </article>
                     <article class="workflow-card reveal delay-2">
                         <div class="workflow-num">03</div>
-                        <h3 class="workflow-title">EDIT &amp; AI VISUALS</h3>
-                        <p class="workflow-desc">Tight rhythmic cuts, motion captions, graphic callouts, and AI scenes powered by Higgsfield &amp; HeyGen.</p>
+                        <h3 class="workflow-title">MOTION &amp; AI</h3>
+                        <p class="workflow-desc">Add motion graphics, kinetic type, and custom Higgsfield &amp; HeyGen visuals.</p>
                     </article>
                     <article class="workflow-card reveal delay-3">
                         <div class="workflow-num">04</div>
-                        <h3 class="workflow-title">COLOR &amp; SOUND</h3>
-                        <p class="workflow-desc">DaVinci Resolve color grade, clean dialogue EQ, ElevenLabs voiceovers, and impactful SFX layering.</p>
+                        <h3 class="workflow-title">COLOR &amp; MIX</h3>
+                        <p class="workflow-desc">Grade in DaVinci Resolve, clean dialogue, layer SFX, and mix ElevenLabs voiceovers.</p>
                     </article>
                     <article class="workflow-card reveal delay-4">
                         <div class="workflow-num">05</div>
-                        <h3 class="workflow-title">FINAL DELIVERY</h3>
-                        <p class="workflow-desc">Master exports optimized in crisp 9:16 vertical and 16:9 widescreen formats, delivered on schedule.</p>
+                        <h3 class="workflow-title">FINAL MASTER</h3>
+                        <p class="workflow-desc">Deliver crisp 9:16 reels and 16:9 widescreen masters ready to publish.</p>
                     </article>
                 </div>
             </div>
@@ -575,14 +525,13 @@
         <section class="tools-section">
             <div class="section-container">
                 <div class="section-head reveal">
-                    <div class="work-kicker">EDITING SUITE &amp; AI PIPELINE</div>
                     <h2 class="section-title">TOOLS I <span class="electric-blue">USE</span></h2>
                 </div>
                 <div class="tools-grid reveal delay-1">
                     <div class="tool-item">
                         <img src="premiere%20pro.jpg" alt="Premiere Pro" class="tool-logo">
                         <span class="tool-name">Premiere Pro</span>
-                        <span class="tool-role">Primary NLE</span>
+                        <span class="tool-role">Editing</span>
                     </div>
                     <div class="tool-item">
                         <img src="after%20effect.jpg" alt="After Effects" class="tool-logo">
@@ -592,17 +541,17 @@
                     <div class="tool-item">
                         <img src="davinci.jpg" alt="DaVinci Resolve" class="tool-logo">
                         <span class="tool-name">DaVinci Resolve</span>
-                        <span class="tool-role">Color Grading</span>
+                        <span class="tool-role">Color Grade</span>
                     </div>
                     <div class="tool-item">
                         <img src="photoshop.jpg" alt="Photoshop" class="tool-logo">
                         <span class="tool-name">Photoshop</span>
-                        <span class="tool-role">Visual Design</span>
+                        <span class="tool-role">Graphics</span>
                     </div>
                     <div class="tool-item">
                         <img src="capcut.jpg" alt="CapCut" class="tool-logo">
                         <span class="tool-name">CapCut</span>
-                        <span class="tool-role">Fast Reels</span>
+                        <span class="tool-role">Short-Form</span>
                     </div>
                     <div class="tool-item">
                         <img src="higgsfield.png" alt="Higgsfield AI" class="tool-logo">
@@ -617,20 +566,12 @@
                     <div class="tool-item">
                         <img src="elevenlabs.png" alt="ElevenLabs" class="tool-logo tool-logo-light">
                         <span class="tool-name">ElevenLabs</span>
-                        <span class="tool-role">AI Voiceovers</span>
+                        <span class="tool-role">AI Voice</span>
                     </div>
                 </div>
                 <div class="ai-stack-strip reveal delay-2">
-                    <span class="ai-stack-label">MORE PRODUCTION &amp; AI TOOLS:</span>
-                    <div class="ai-stack-pills">
-                        <span class="tag">Adobe Audition</span>
-                        <span class="tag">Canva</span>
-                        <span class="tag">ChatGPT (Scripting)</span>
-                        <span class="tag">Google Gemini</span>
-                        <span class="tag">Claude</span>
-                        <span class="tag">Muse AI</span>
-                        <span class="tag">Google Flow</span>
-                    </div>
+                    <span class="ai-stack-label">ALSO USING:</span>
+                    <p class="ai-stack-inline">Adobe Audition &bull; Canva &bull; ChatGPT &bull; Google Gemini &bull; Claude &bull; Muse AI &bull; Google Flow</p>
                 </div>
             </div>
         </section>
@@ -701,7 +642,7 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261230"></script>
     <script>
         const videoModal = document.getElementById('video-modal');
         const modalFrame = videoModal.querySelector('.video-modal-frame');
