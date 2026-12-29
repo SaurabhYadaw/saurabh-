@@ -647,7 +647,7 @@ PAGE CONTENT (Flows naturally)
 
 /* WORK SECTION */
 .work-header {
-    max-width: 1080px;
+    max-width: 1160px;
     margin: 0 auto 44px;
     display: flex;
     flex-direction: column;
@@ -706,9 +706,9 @@ PAGE CONTENT (Flows naturally)
 
 .work-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    max-width: 1080px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1160px;
     margin: 0 auto;
     align-items: start;
 }
@@ -733,7 +733,7 @@ PAGE CONTENT (Flows naturally)
     grid-template-columns: 1.25fr 1fr;
     gap: 28px;
     align-items: center;
-    max-width: 1080px;
+    max-width: 1160px;
     width: 100%;
     padding: 16px;
     margin: 8px 0 0;
@@ -1128,10 +1128,10 @@ PAGE CONTENT (Flows naturally)
 }
 
 .work-tag {
-    font-size: 0.68rem;
+    font-size: 0.62rem;
     font-weight: 600;
-    letter-spacing: 1.2px;
-    padding: 3px 8px;
+    letter-spacing: 1px;
+    padding: 3px 7px;
     border-radius: 999px;
     background: rgba(22, 131, 255, 0.12);
     border: 1px solid rgba(22, 131, 255, 0.28);
@@ -1140,16 +1140,16 @@ PAGE CONTENT (Flows naturally)
 
 .work-title {
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: 1.08rem;
     margin-bottom: 4px;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     color: var(--text-main);
 }
 
 .work-category {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     color: var(--text-muted);
-    letter-spacing: 0.6px;
+    letter-spacing: 0.4px;
 }
 
 .full-card-info {
